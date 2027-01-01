@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #ffc629;
+  --color-gold-soft: #ffd65c;
+  --color-ink: #0d0d12;
+  --color-surface: #17171f;
+  --color-surface-2: #1f1f2a;
+  --color-violet: #5b4bff;
+  --color-bone: #f5f5f0;
+  --color-muted: #a1a1aa;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { @apply bg-ink text-bone font-sans antialiased; }
+  ::selection { @apply bg-gold text-ink; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
+  h1, h2, h3 { @apply font-display uppercase tracking-tight; line-height: 1.05; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[.22em] text-gold; }
+  .accent { @apply font-serif normal-case italic tracking-normal text-gold; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold transition duration-200 hover:-translate-y-0.5; }
+  .btn-gold { @apply bg-gold text-ink shadow-[0_8px_30px_-8px_rgba(255,198,41,.55)] hover:bg-gold-soft; }
+  .btn-ghost { @apply border border-white/20 text-bone hover:border-gold hover:text-gold; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
